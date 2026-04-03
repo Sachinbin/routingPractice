@@ -1,10 +1,91 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { NavLink, Outlet } from 'react-router'
+import { TheamStore } from '../context/MyContext'
 
 const Dashboard = () => {
+  let { sideBar } = useContext(TheamStore)
+  // console.log(sideBar)
   return (
-    <div>
-      <div className="bg-gray-100 min-h-screen p-6">
+    < div className='flex relative ' >
+    {sideBar?"": <div className=''>
+      <div className="w-64 h-screen bg-slate-800 text-white p-4">
 
+      {/* Logo */}
+      <h1 className="text-xl font-bold mb-6">
+        AdminKit <span className="bg-blue-500 text-xs px-2 py-1 rounded ml-1">PRO</span>
+      </h1>
+
+      {/* Profile */}
+      <div className="flex items-center gap-3 mb-6">
+        <img
+          src="https://demo.adminkit.io/img/avatars/avatar.jpg"
+          alt=""
+          className="w-10 h-10 rounded-full"
+        />
+        <div>
+          <p className="font-semibold">Charles Hall</p>
+          <p className="text-sm text-gray-400">Designer</p>
+        </div>
+      </div>
+
+      {/* Section */}
+      <p className="text-gray-400 text-sm mb-2">Pages</p>
+
+      {/* Menu */}
+      <ul className="space-y-2">
+
+        <li className="bg-slate-700 p-2 rounded flex justify-between items-center cursor-pointer">
+          <NavLink to={"/"}>Dashboard</NavLink>
+          <span>⌄</span>
+        </li>
+
+        <li className="pl-4 text-gray-300 hover:text-white cursor-pointer">
+          <NavLink to={"analytics"} className={({isActive})=>{isActive?"text-red-600":""}}>Analytics</NavLink>
+          
+        </li>
+
+        <li className="pl-4 flex justify-between text-gray-300 hover:text-white cursor-pointer">
+           <NavLink to={"ecommerce"} className={({isActive})=>{isActive?"text-red-600":""}}>E-commerce</NavLink>
+          <span className="bg-blue-500 text-xs px-1 rounded">Pro</span>
+        </li>
+
+        <li className="pl-4 flex justify-between text-blue-400 cursor-pointer">
+           <NavLink to={"crypto"} className={({isActive})=>{isActive?"text-red-600":""}}>Crypto</NavLink>
+          <span className="bg-blue-500 text-xs px-1 rounded">Pro</span>
+        </li>
+
+        <li className="mt-4 text-gray-400 text-sm">Pages</li>
+
+        <li className="p-2 hover:bg-slate-700 rounded cursor-pointer">
+          <NavLink to={"profile"} className={({isActive})=>{isActive?"text-red-600":""}}>Profile</NavLink>
+        </li>
+
+        <li className="p-2 hover:bg-slate-700 rounded cursor-pointer">
+         <NavLink to={"invoice"} className={({isActive})=>{isActive?"text-red-600":""}}>Invoice</NavLink>
+        </li>
+
+        <li className="p-2 flex justify-between hover:bg-slate-700 rounded cursor-pointer">
+          <NavLink to={"task"} className={({isActive})=>{isActive?"text-red-600":""}}>Tasks</NavLink>
+          <span className="bg-blue-500 text-xs px-1 rounded">Pro</span>
+        </li>
+
+        <li className="p-2 flex justify-between hover:bg-slate-700 rounded cursor-pointer">
+          <NavLink to={"calendar"} className={({isActive})=>{isActive?"text-red-600":""}}>Calender</NavLink>
+          <span className="bg-blue-500 text-xs px-1 rounded">Pro</span>
+        </li>
+
+        <li className="p-2 hover:bg-slate-700 rounded cursor-pointer">
+          <NavLink to={"auth"} className={({isActive})=>{isActive?"text-red-600":""}}>Auth</NavLink>
+        </li>
+
+      </ul>
+      
+    </div>
+    </div>}
+    <div className="bg-gray-100 min-h-screen p-6 flex-1">
+     <div className='mb-7'>
+       <Outlet/>
+     </div>
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-xl font-semibold">Crypto Dashboard</h1>
@@ -134,7 +215,7 @@ const Dashboard = () => {
       </div>
 
     </div>
-    </div>
+    </div >
   )
 }
 
